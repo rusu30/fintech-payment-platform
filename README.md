@@ -168,6 +168,9 @@ tests passing, all 15 YAML/JSON configs valid.*
    Grafana dashboard; `observability/prometheus/alerts.yml` — alert rules.
 4. `docs/video-plan.md` — the episode-by-episode video series that builds
    and breaks this platform live, one tool at a time.
+5. [PC demo guide (Hinglish, screenshots ke saath)](docs/pc-demo-guide/PC-DEMO-GUIDE.md)
+   — Windows PC par Docker Compose, Grafana dashboard aur Kubernetes demo
+   step-by-step chalana; PDF version: `docs/pc-demo-guide/PC-DEMO-GUIDE.pdf`.
 
 ## Project structure
 
