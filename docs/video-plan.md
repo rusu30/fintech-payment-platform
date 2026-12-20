@@ -1,8 +1,8 @@
 # Video Plan — Production Down Hai: Fintech Platform Series
 
 Documentation comes in three types for this project: **video** (this plan),
-**PDF guide** (`docs/Fintech-Payment-Platform-Guide.pdf`, regenerated from
-`docs/guide.md` via `scripts/build_pdf.py`), and **README** (repo root).
+**How I built this guide** (English and Hinglish, in
+`docs/how-i-built-this/`, with PDF versions), and **README** (repo root).
 
 Format rules (Sumedh's standing rules):
 - Long episode 7:00 PM IST, horizontal 16:9, step-by-step screen layout,

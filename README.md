@@ -162,16 +162,14 @@ tests passing, all 15 YAML/JSON configs valid.*
 1. `docs/runbooks.md` — CrashLoopBackOff, OOMKilled (137), 500 spike and
    slow-dependency fixes, each in Basics → Find the Bottleneck → Solution
    format with exact `kubectl` commands.
-2. `docs/Fintech-Payment-Platform-Guide.pdf` — the full project guide in
-   PDF form (architecture, setup, CI/CD, monitoring, security).
-3. `observability/grafana/payment-api-dashboard.json` — import-ready
+2. `observability/grafana/payment-api-dashboard.json` — import-ready
    Grafana dashboard; `observability/prometheus/alerts.yml` — alert rules.
-4. `docs/video-plan.md` — the episode-by-episode video series that builds
+3. `docs/video-plan.md` — the episode-by-episode video series that builds
    and breaks this platform live, one tool at a time.
-5. [PC demo guide (Hinglish, screenshots ke saath)](docs/pc-demo-guide/PC-DEMO-GUIDE.md)
+4. [PC demo guide (Hinglish, screenshots ke saath)](docs/pc-demo-guide/PC-DEMO-GUIDE.md)
    — Windows PC par Docker Compose, Grafana dashboard aur Kubernetes demo
    step-by-step chalana; PDF version: `docs/pc-demo-guide/PC-DEMO-GUIDE.pdf`.
-6. How I built this — every tool, why it was chosen, how it was
+5. How I built this — every tool, why it was chosen, how it was
    configured and connected, and which commands are used and why:
    [English](docs/how-i-built-this/HOW-I-BUILT-THIS-EN.md) ·
    [Hinglish](docs/how-i-built-this/HOW-I-BUILT-THIS-HINGLISH.md).
