@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test-build-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s app/tests -v
+      - name: Validate Kubernetes YAML
+        run: |
+          pip install pyyaml
+          python3 scripts/validate_yaml.py
+      - name: Build Docker image
+        run: docker build -t fintech-payment-api:${{ github.sha }} .
+      - name: Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: fintech-payment-api:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"
