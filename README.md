@@ -171,6 +171,12 @@ tests passing, all 15 YAML/JSON configs valid.*
 5. [PC demo guide (Hinglish, screenshots ke saath)](docs/pc-demo-guide/PC-DEMO-GUIDE.md)
    — Windows PC par Docker Compose, Grafana dashboard aur Kubernetes demo
    step-by-step chalana; PDF version: `docs/pc-demo-guide/PC-DEMO-GUIDE.pdf`.
+6. How I built this — every tool, why it was chosen, how it was
+   configured and connected, and which commands are used and why:
+   [English](docs/how-i-built-this/HOW-I-BUILT-THIS-EN.md) ·
+   [Hinglish](docs/how-i-built-this/HOW-I-BUILT-THIS-HINGLISH.md).
+   PDF versions: `docs/how-i-built-this/HOW-I-BUILT-THIS-EN.pdf` and
+   `docs/how-i-built-this/HOW-I-BUILT-THIS-HINGLISH.pdf`.
 
 ## Project structure
 
