@@ -1,0 +1,15 @@
+# Filebeat ships the app's structured JSON logs to Elasticsearch/Kibana.
+# The app already logs one JSON object per line, so no parsing pain.
+filebeat.inputs:
+  - type: container
+    paths:
+      - /var/log/containers/*payment-api*.log
+    processors:
+      - decode_json_fields:
+          fields: ["message"]
+          target: "payment"
+          overwrite_keys: true
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]   # adjust to your ELK stack
+setup.kibana:
+  host: "http://kibana:5601"

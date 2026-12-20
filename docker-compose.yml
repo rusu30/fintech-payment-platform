@@ -1,0 +1,50 @@
+# Local run:  docker compose up --build
+# Then:       curl -X POST localhost:8080/payments -H 'Content-Type: application/json' \
+#               -d '{"payer":"alice@example.com","payee":"shop@example.com","amount":499}'
+services:
+  payment-api:
+    build: .
+    image: fintech-payment-api:local
+    ports:
+      - "8080:8080"
+    environment:
+      # Set FAILURE_MODE=crash|oom|slow|error to demo incidents (see docs/runbooks.md)
+      FAILURE_MODE: "${FAILURE_MODE:-}"
+      DATABASE_URL: "postgres://payments:payments@db:5432/payments"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Postgres shows where real payment records would live. The mock app keeps
+  # records in memory, so this is wiring/documentation, not a hard dependency.
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: payments
+      POSTGRES_PASSWORD: payments   # local demo only - never reuse in production
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payments"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on: [payment-api]
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin   # local demo only
+    depends_on: [prometheus]
+
+volumes:
+  pgdata:

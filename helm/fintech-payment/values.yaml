@@ -1,0 +1,18 @@
+replicaCount: 2
+image:
+  repository: fintech-payment-api
+  tag: local
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+resources:
+  requests: {cpu: "100m", memory: "128Mi"}
+  limits: {cpu: "500m", memory: "256Mi"}
+config:
+  failureMode: ""   # crash|oom|slow|error for incident demos only
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70

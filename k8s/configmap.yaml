@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: payment-api-config
+  namespace: fintech
+data:
+  PORT: "8080"
+  # FAILURE_MODE is intentionally empty in normal deploys.
+  # Set to crash|oom|slow|error only for incident demos, then remove it.
+  FAILURE_MODE: ""

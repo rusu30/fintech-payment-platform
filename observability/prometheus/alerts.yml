@@ -1,0 +1,24 @@
+groups:
+  - name: payment-api
+    rules:
+      - alert: PaymentApiDown
+        expr: up{job="payment-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Payment API is down"
+          runbook: "docs/runbooks.md#crashloopbackoff"
+      - alert: PaymentErrorRateHigh
+        expr: rate(http_errors_total[5m]) > 0.1
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Payment API 5xx error rate is high"
+          runbook: "docs/runbooks.md#failed-payment-spike"
+      - alert: PaymentLatencyHigh
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Payment API p95 latency above 1s"
+          runbook: "docs/runbooks.md#slow-dependency"

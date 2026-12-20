@@ -1,0 +1,21 @@
+# Argo CD GitOps: Argo CD keeps the cluster matching this repo.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fintech-payment
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/rusu30/fintech-payment-platform.git
+    targetRevision: main
+    path: helm/fintech-payment
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: fintech
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

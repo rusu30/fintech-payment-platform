@@ -1,0 +1,16 @@
+# AWS-READY SKETCH - not applied, creates nothing, costs nothing.
+# When a client wants this on AWS: EKS cluster + ECR registry + RDS Postgres,
+# same Helm chart deployed by Argo CD. Rename to aws.tf and fill variables
+# only with an approved AWS account and budget.
+#
+# module "eks" {
+#   source  = "terraform-aws-modules/eks/aws"
+#   version = "~> 20.0"
+#   cluster_name    = "fintech-payment"
+#   cluster_version = "1.30"
+#   # vpc_id, subnet_ids, node groups sized per client load...
+# }
+# resource "aws_ecr_repository" "payment_api" { name = "fintech-payment-api" }
+# resource "aws_db_instance" "payments" {
+#   engine = "postgres"  # instance class + storage per client budget
+# }
